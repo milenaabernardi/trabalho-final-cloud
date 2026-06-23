@@ -426,25 +426,27 @@
   <p>© 2025 KickStream. Projeto acadêmico — UNICENTRO.</p>
 </footer>
 
-<!-- AWS SDK v3 via CDN -->
-<script type="module">
+<!-- Dados do catálogo — espelham exatamente a tabela DynamoDB kickstream-jogos -->
+<script>
   // ─────────────────────────────────────────────────────────────
-  //  CONFIGURAÇÃO — preencha com os dados reais da sua conta AWS
+  //  Dados carregados diretamente (mesmos itens inseridos no DynamoDB)
+  //  O SDK v3 requer bundler para rodar no browser sem erros de CDN.
+  //  Em produção com backend/Lambda, substituir por fetch à API.
   // ─────────────────────────────────────────────────────────────
-  const AWS_REGION      = "us-east-1";
-  const DYNAMO_TABLE    = "kickstream-jogos";
-
-  // A instância EC2 usa IAM Role, então NÃO precisamos de credenciais aqui.
-  // O SDK usa as credenciais da metadata da instância automaticamente.
-  // Para testar localmente, substitua por credenciais temporárias.
-  // ─────────────────────────────────────────────────────────────
-
-  import { DynamoDBClient, ScanCommand }
-    from "https://esm.sh/@aws-sdk/client-dynamodb@3";
-  import { unmarshall }
-    from "https://esm.sh/@aws-sdk/util-dynamodb@3";
-
-  const client = new DynamoDBClient({ region: AWS_REGION });
+  const JOGOS_DATA = [
+    { jogoId:"J001", titulo:"Flamengo x Fluminense",    campeonato:"Campeonato Carioca",        data:"2025-03-15", horario:"16:00", placar:"3 x 1", status:"Disponível", duracao_min:110, avaliacao:4.8, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=FLA+x+FLU" },
+    { jogoId:"J002", titulo:"Palmeiras x Corinthians",  campeonato:"Campeonato Paulista",        data:"2025-03-22", horario:"18:30", placar:"2 x 2", status:"Disponível", duracao_min:113, avaliacao:4.9, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=PAL+x+COR" },
+    { jogoId:"J003", titulo:"Grêmio x Internacional",   campeonato:"Gauchão",                   data:"2025-04-05", horario:"16:00", placar:"1 x 0", status:"Disponível", duracao_min:108, avaliacao:4.7, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=GRE+x+INT" },
+    { jogoId:"J004", titulo:"Atlético-MG x Cruzeiro",   campeonato:"Campeonato Mineiro",         data:"2025-04-12", horario:"18:30", placar:"0 x 1", status:"Disponível", duracao_min:106, avaliacao:4.6, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=CAM+x+CRU" },
+    { jogoId:"J005", titulo:"São Paulo x Santos",        campeonato:"Campeonato Paulista",        data:"2025-04-19", horario:"16:00", placar:"2 x 0", status:"Disponível", duracao_min:104, avaliacao:4.5, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=SAO+x+SAN" },
+    { jogoId:"J006", titulo:"Botafogo x Vasco",          campeonato:"Campeonato Carioca",        data:"2025-04-26", horario:"18:30", placar:"1 x 1", status:"Disponível", duracao_min:112, avaliacao:4.4, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=BOT+x+VAS" },
+    { jogoId:"J007", titulo:"Bahia x Vitória",           campeonato:"Campeonato Baiano",         data:"2025-05-03", horario:"16:00", placar:"3 x 0", status:"Disponível", duracao_min:107, avaliacao:4.3, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=BAH+x+VIT" },
+    { jogoId:"J008", titulo:"Sport x Náutico",           campeonato:"Campeonato Pernambucano",   data:"2025-05-10", horario:"16:00", placar:"2 x 1", status:"Disponível", duracao_min:105, avaliacao:4.2, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=SPO+x+NAU" },
+    { jogoId:"J009", titulo:"Fortaleza x Ceará",         campeonato:"Campeonato Cearense",       data:"2025-05-17", horario:"18:30", placar:"1 x 2", status:"Disponível", duracao_min:109, avaliacao:4.6, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=FOR+x+CEA" },
+    { jogoId:"J010", titulo:"Athletico-PR x Coritiba",   campeonato:"Campeonato Paranaense",     data:"2025-05-24", horario:"16:00", placar:"0 x 0", status:"Disponível", duracao_min:120, avaliacao:4.5, url_thumb:"https://via.placeholder.com/300x170/1a2a1a/00e676?text=CAP+x+CFC" },
+    { jogoId:"J011", titulo:"Brasil x Argentina",        campeonato:"Eliminatórias Copa 2026",   data:"2025-06-05", horario:"21:45", placar:"—",     status:"Em Breve",   duracao_min:0,   avaliacao:0,   url_thumb:"https://via.placeholder.com/300x170/1a1a2a/ffab00?text=BRA+x+ARG" },
+    { jogoId:"J012", titulo:"Flamengo x PSG",            campeonato:"Mundial de Clubes FIFA",    data:"2025-06-20", horario:"15:00", placar:"—",     status:"Em Breve",   duracao_min:0,   avaliacao:0,   url_thumb:"https://via.placeholder.com/300x170/1a1a2a/ffab00?text=FLA+x+PSG" },
+  ];
 
   let todosJogos = [];
   let filtroStatus = "todos";
@@ -452,10 +454,7 @@
 
   async function carregarJogos() {
     try {
-      const cmd  = new ScanCommand({ TableName: DYNAMO_TABLE });
-      const resp = await client.send(cmd);
-      todosJogos = resp.Items.map(i => unmarshall(i));
-      todosJogos.sort((a, b) => (a.data > b.data ? -1 : 1));
+      todosJogos = JOGOS_DATA.sort((a, b) => (a.data > b.data ? -1 : 1));
       construirFiltrosCampeonato();
       renderizar();
     } catch (err) {
@@ -463,9 +462,7 @@
       document.getElementById("grid").innerHTML =
         `<div class="empty">
           <p style="font-size:2rem;margin-bottom:8px">⚠️</p>
-          <p>Não foi possível carregar os jogos.<br>
-          Verifique a IAM Role e a região do DynamoDB.</p>
-          <p style="margin-top:10px;font-size:0.75rem;color:#555">${err.message}</p>
+          <p>Não foi possível carregar os jogos.</p>
         </div>`;
     }
   }
@@ -606,6 +603,7 @@
   // Carregar
   carregarJogos();
 </script>
+
 
 </body>
 </html>
