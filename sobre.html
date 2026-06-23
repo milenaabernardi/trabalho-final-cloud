@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre — KickStream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #161a23;
+      --card:      #1c2130;
+      --border:    #252c3d;
+      --green:     #00e676;
+      --green-dim: #00a854;
+      --amber:     #ffab00;
+      --text:      #e8eaf2;
+      --muted:     #7a839a;
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,15,20,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 60px;
+    }
+    .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--green); text-decoration: none; }
+    .logo span { color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover, nav ul a.active { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 5vw 56px;
+      background: linear-gradient(160deg, #0d1a14 0%, #0d0f14 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.05;
+      max-width: 640px; margin-bottom: 18px;
+    }
+    .hero p { color: var(--muted); max-width: 520px; line-height: 1.7; font-size: 1rem; }
+
+    /* Stats bar */
+    .stats {
+      display: flex; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .stat {
+      flex: 1; min-width: 140px;
+      padding: 28px 5vw;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.6rem; font-weight: 800; color: var(--green);
+      line-height: 1;
+    }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* Content */
+    main { padding: 56px 5vw; max-width: 860px; margin: 0 auto; }
+
+    .section { margin-bottom: 56px; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--green-dim); margin-bottom: 10px;
+    }
+    .section h2 {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 2rem;
+      font-weight: 800; margin-bottom: 18px;
+    }
+    .section p { color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* Pilares */
+    .pilares {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .pilar {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 20px;
+    }
+    .pilar-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .pilar h3 {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem;
+      font-weight: 700; margin-bottom: 6px;
+    }
+    .pilar p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin: 0; }
+
+    /* Tech stack */
+    .stack {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+    }
+    .tag {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 6px;
+      padding: 6px 14px; font-size: 0.8rem; font-weight: 600;
+    }
+    .tag.green { border-color: rgba(0,230,118,.35); color: var(--green); }
+
+    /* CTA */
+    .cta-bar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-top: 48px;
+    }
+    .cta-bar h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; }
+    .cta-bar p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .btn-cta {
+      background: var(--green); color: #000; border: none;
+      border-radius: 6px; padding: 11px 26px; font-size: 0.9rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      white-space: nowrap; transition: background .18s;
+    }
+    .btn-cta:hover { background: #00ff85; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer .logo { font-size: 1.2rem; }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .stat { min-width: 50%; }
+      .cta-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Kick<span>Stream</span></a>
+  <ul>
+    <li><a href="index.html">Catálogo</a></li>
+    <li><a href="sobre.html" class="active">Sobre</a></li>
+    <li><a href="contato.html">Contato</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-label">Sobre a Plataforma</p>
+  <h1>Nascemos para transmitir o futebol que o Brasil esqueceu.</h1>
+  <p>A KickStream surgiu de uma constatação simples: os maiores clássicos do futebol regional brasileiro nunca chegam às telas. Nascemos para mudar isso.</p>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-val">12+</div>
+    <div class="stat-lbl">Jogos no catálogo</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">8</div>
+    <div class="stat-lbl">Campeonatos cobertos</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">100%</div>
+    <div class="stat-lbl">Hospedado na AWS</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">24/7</div>
+    <div class="stat-lbl">Disponibilidade</div>
+  </div>
+</div>
+
+<main>
+
+  <div class="section">
+    <p class="section-label">Nossa Missão</p>
+    <h2>O futebol que não passa na TV, passa aqui.</h2>
+    <p>Torcedores de todo o Brasil dependem de transmissões precárias ou simplesmente ficam sem assistir aos jogos de sua cidade, seu time, seu campeonato estadual. A KickStream resolve esse problema ao centralizar, organizar e disponibilizar essas partidas de forma simples e acessível.</p>
+    <p>Nossa plataforma é especialmente dedicada às divisões regionais, aos campeonatos estaduais e às ligas amadoras que movimentam paixões e comunidades inteiras, mas raramente chegam às grandes emissoras.</p>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Nossa Estrutura</p>
+    <h2>Infraestrutura pensada para o dia de jogo.</h2>
+    <p>A KickStream foi construída sobre a Amazon Web Services com uma arquitetura escalável e resiliente. Nos dias de grande partida, quando milhares de torcedores acessam a plataforma ao mesmo tempo, nossa infraestrutura cresce automaticamente para suportar a demanda.</p>
+
+    <div class="pilares">
+      <div class="pilar">
+        <div class="pilar-icon">⚡</div>
+        <h3>Auto Scaling</h3>
+        <p>Servidores que crescem com a demanda. Nos dias de clássico, a plataforma escala automaticamente.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-icon">🔒</div>
+        <h3>Segurança em camadas</h3>
+        <p>VPC privada, Security Groups com princípio do menor privilégio e IAM Roles para cada serviço.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-icon">🌎</div>
+        <h3>Load Balancer</h3>
+        <p>Distribuição inteligente de tráfego com health checks contínuos e zero downtime.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-icon">🗄️</div>
+        <h3>DynamoDB</h3>
+        <p>Banco de dados NoSQL serverless com latência de milissegundos e escala automática.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Stack Tecnológica</p>
+    <h2>Tecnologias que usamos.</h2>
+    <p>Toda a infraestrutura roda na AWS com serviços gerenciados que garantem alta disponibilidade sem necessidade de manutenção manual.</p>
+    <div class="stack">
+      <span class="tag green">Amazon EC2</span>
+      <span class="tag green">Application Load Balancer</span>
+      <span class="tag green">Auto Scaling Group</span>
+      <span class="tag green">Amazon DynamoDB</span>
+      <span class="tag green">Amazon VPC</span>
+      <span class="tag green">IAM Roles</span>
+      <span class="tag">Nginx</span>
+      <span class="tag">Amazon Linux 2023</span>
+      <span class="tag">AWS SDK v3</span>
+      <span class="tag">HTML / CSS / JavaScript</span>
+    </div>
+  </div>
+
+  <div class="cta-bar">
+    <div>
+      <h3>Pronto para assistir?</h3>
+      <p>Explore o catálogo completo de jogos disponíveis.</p>
+    </div>
+    <a href="index.html" class="btn-cta">▶ Ver catálogo</a>
+  </div>
+
+</main>
+
+<footer>
+  <a class="logo" href="index.html">Kick<span>Stream</span></a>
+  <p>© 2025 KickStream. Projeto acadêmico — UNICENTRO.</p>
+</footer>
+
+</body>
+</html>
